@@ -1,4 +1,6 @@
 #include<iostream>
+#include<vector>
+using namespace std;
 
 class Fraction
 {
@@ -11,7 +13,7 @@ class Fraction
     friend bool operator<(const Fraction& frac1, const Fraction& frac2);     //重载<运算符
     friend ostream& operator<<(ostream& out, const Fraction& frac);          //重载<<运算符
     friend istream& operator>>(istream& in, Fraction& frac);                 //重载>>运算符
-    friend void sortFraction(/*参数列表自行设计*/);//对分数数组排序
+    friend void sortFraction(vector<Fraction>);//对分数数组排序
 public:
     Fraction();                      //无参造函数
     Fraction(int n, int d);          //带参造函数
