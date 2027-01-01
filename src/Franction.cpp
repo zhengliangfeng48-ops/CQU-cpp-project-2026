@@ -1,4 +1,5 @@
 #include "Franction.h"
+#include "InvalidInput.h"
 #include<numeric>
 #include<algorithm>
 
@@ -16,7 +17,7 @@ Fraction::Fraction(const Fraction& f){
 
 void Fraction::setFraction(int n, int d){
     if(d == 0){
-        throw "the deno is zero";
+        throw InvalidInput("the deno is zero");
         this->deno = 1;
     }else{
         this->deno = d;
@@ -101,7 +102,7 @@ istream& operator>>(istream& in, Fraction& frac){
     char slash;
     in >> n >> slash >> d;
     if(slash != '/'){
-        throw "invalid Fraction input";
+        throw InvalidInput("should input as `num1/num2`");
         return in;
     }
     frac.setFraction(n, d);
