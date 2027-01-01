@@ -1,3 +1,6 @@
+#ifndef Franction_h
+#define Franction_h
+
 #include<iostream>
 #include<vector>
 using namespace std;
@@ -28,3 +31,5 @@ private:
     int numer; //分子
     int deno;  //分母    
 };
+
+#endif

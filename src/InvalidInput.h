@@ -1,3 +1,6 @@
+#ifndef InvalidInput_h
+#define InvalidInput_h
+
 #include<string>
 using namespace std;
 
@@ -7,3 +10,5 @@ public:
 
     string msg;
 };
+
+#endif
