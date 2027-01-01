@@ -1,6 +1,5 @@
 #include "Franction.h"
 #include "FranctionCalculator.h"
-#include "InvalidInput.h"
 
 int main(){
     FranctionCalculator fc;
