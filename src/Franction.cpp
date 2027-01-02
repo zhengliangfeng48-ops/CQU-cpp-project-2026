@@ -58,7 +58,10 @@ Fraction operator+(const Fraction& frac1, const Fraction& frac2){
     commonDeno(v);
     int n = v[0].numer + v[1].numer;
     int d = v[0].deno;
-    return Fraction(n, d);
+
+    Fraction res(n, d);
+    res.RdcFrc();
+    return res;
 }
 
 Fraction operator-(const Fraction& frac1, const Fraction& frac2){
@@ -66,19 +69,28 @@ Fraction operator-(const Fraction& frac1, const Fraction& frac2){
     commonDeno(v);
     int n = v[0].numer - v[1].numer;
     int d = v[0].deno;
-    return Fraction(n, d);
+
+    Fraction res(n, d);
+    res.RdcFrc();
+    return res;
 }
 
 Fraction operator*(const Fraction& frac1, const Fraction& frac2){
     int n = frac1.numer * frac2.numer;
     int d = frac1.deno * frac2.deno;
-    return Fraction(n, d);
+
+    Fraction res(n, d);
+    res.RdcFrc();
+    return res;
 }
 
 Fraction operator/(const Fraction& frac1, const Fraction& frac2){
     int n = frac1.numer * frac2.deno;
     int d = frac1.deno * frac2.numer;
-    return Fraction(n, d);
+    
+    Fraction res(n, d);
+    res.RdcFrc();
+    return res;
 }
 
 bool operator==(Fraction frac1, Fraction frac2){
@@ -110,8 +122,7 @@ istream& operator>>(istream& in, Fraction& frac){
 }
 
 void sortFraction(vector<Fraction>& fracs){
-    commonDeno(fracs);
     sort(fracs.begin(), fracs.end(), [&](Fraction& f1, Fraction& f2){
-        return f1.numer < f2.numer;
+        return f1 < f2;
     });
 }
