@@ -17,11 +17,9 @@ Fraction::Fraction(const Fraction& f){
 
 void Fraction::setFraction(int n, int d){
     if(d == 0){
-        throw InvalidInput("the deno is zero");
-        this->deno = 1;
-    }else{
-        this->deno = d;
+        throw InvalidInput("分母不能为零");
     }
+    this->deno = d;
     this->numer = n;
 }
 
@@ -113,9 +111,8 @@ istream& operator>>(istream& in, Fraction& frac){
     int n, d;
     char slash;
     in >> n >> slash >> d;
-    if(slash != '/'){
-        throw InvalidInput("should input as `num1/num2`");
-        return in;
+    if(slash != '/' || in.fail()){
+        throw InvalidInput("分数应按照 num1/num2 的格式输入");
     }
     frac.setFraction(n, d);
     return in;

@@ -27,12 +27,12 @@ class FranctionCalculator{
             ++position;
         }
         if(position == digitsStart){
-            throw InvalidInput("expected an integer");
+            throw InvalidInput("分子或分母应为整数");
         }
         try{
             return stoi(text.substr(start, position - start));
         }catch(const out_of_range&){
-            throw InvalidInput("integer is out of range");
+            throw InvalidInput("整数超出范围");
         }
     }
 
@@ -41,7 +41,7 @@ class FranctionCalculator{
         int numerator = readInteger(text, position);
         skipWhitespace(text, position);
         if(position == text.size() || text[position] != '/'){
-            throw InvalidInput("fraction should be input as `num1/num2`");
+            throw InvalidInput("分数应按照 num1/num2 的格式输入");
         }
         ++position;
         int denominator = readInteger(text, position);
@@ -57,7 +57,7 @@ class FranctionCalculator{
             Fraction result = parseExpression();
             skipWhitespace();
             if(position != expression.size()){
-                throw InvalidInput("invalid expression");
+                throw InvalidInput("算式中有无法识别的字符");
             }
             return result;
         }
@@ -111,7 +111,7 @@ class FranctionCalculator{
             if(consume('(')){
                 Fraction result = parseExpression();
                 if(!consume(')')){
-                    throw InvalidInput("missing closing parenthesis");
+                    throw InvalidInput("缺少右括号");
                 }
                 return result;
             }
@@ -139,69 +139,76 @@ public:
     }
 
     void fractionCalculate(){
-        cout<<"请输入分数计算式（如1/2+1/3回车），输入#号键返回上一层目录：\n";
+        while(true){
+            cout<<"请输入分数计算式（如1/2+1/3回车），输入#号键返回上一层目录：\n";
 
-        try{
             string expression;
-            cin>>ws;
-            getline(cin, expression);
+            if(!getline(cin, expression)) return;
+            while(!expression.empty() && isspace(static_cast<unsigned char>(expression.back()))){
+                expression.pop_back();
+            }
             if(expression == "#") return;
 
-            ExpressionParser parser(expression);
-            cout<<parser.parse()<<"\n";
-        }catch(const InvalidInput& ii){
-            cout<<ii.msg<<"\n";
+            try{
+                ExpressionParser parser(expression);
+                // 先求值再输出，避免求出结果前就打印出等于号。
+                Fraction result = parser.parse();
+                cout<<"="<<result<<"\n";
+            }catch(const InvalidInput&){
+                cout<<"分数算式输入错误！\n";
+            }
         }
     }
 
     void fractionSort(){
-        cout<<"请输入一组分数，用英文逗号隔开，如需由小到大排序用符号<结尾，"
-            <<"由大到小排序用符号>结尾（如1/2,1/4,3/5<回车），输入#号键返回上一层目录：\n";
+        while(true){
+            cout<<"请输入一组分数，用英文逗号隔开，如需由小到大排序用符号<结尾，"
+                <<"由大到小排序用符号>结尾（如1/2,1/4,3/5<回车），输入#号键返回上一层目录：\n";
 
-        try{
             string input;
-            cin>>ws;
-            getline(cin, input);
+            if(!getline(cin, input)) return;
             while(!input.empty() && isspace(static_cast<unsigned char>(input.back()))){
                 input.pop_back();
             }
             if(input == "#") return;
-            if(input.empty() || (input.back() != '<' && input.back() != '>')){
-                throw InvalidInput("please specify sort order with < or >");
-            }
 
-            vector<Fraction>fracs;
-            const bool descending = input.back() == '>';
-            input.pop_back();
-
-            size_t start = 0;
-            // 按逗号拆分，并检查每一项都完整符合分数格式。
-            while(true){
-                size_t comma = input.find(',', start);
-                string fractionText = input.substr(start, comma - start);
-                size_t fractionPosition = 0;
-                Fraction fraction = readFraction(fractionText, fractionPosition);
-                skipWhitespace(fractionText, fractionPosition);
-                if(fractionPosition != fractionText.size()){
-                    throw InvalidInput("invalid fraction");
+            try{
+                if(input.empty() || (input.back() != '<' && input.back() != '>')){
+                    throw InvalidInput("缺少排序方向符");
                 }
-                fracs.push_back(fraction);
 
-                if(comma == string::npos) break;
-                start = comma + 1;
-            }
+                vector<Fraction>fracs;
+                const bool descending = input.back() == '>';
+                input.pop_back();
 
-            sortFraction(fracs);
-            if(descending){
-                reverse(fracs.begin(), fracs.end());
-            }
-            for(const Fraction& fraction : fracs){
-                cout<<fraction<<" ";
-            }
-            cout<<"\n";
+                size_t start = 0;
+                // 按逗号拆分，并检查每一项都完整符合分数格式。
+                while(true){
+                    size_t comma = input.find(',', start);
+                    string fractionText = input.substr(start, comma - start);
+                    size_t fractionPosition = 0;
+                    Fraction fraction = readFraction(fractionText, fractionPosition);
+                    skipWhitespace(fractionText, fractionPosition);
+                    if(fractionPosition != fractionText.size()){
+                        throw InvalidInput("分数组中含有多余字符");
+                    }
+                    fracs.push_back(fraction);
 
-        }catch(const InvalidInput& ii){
-            cout<<ii.msg<<"\n";
+                    if(comma == string::npos) break;
+                    start = comma + 1;
+                }
+
+                sortFraction(fracs);
+                if(descending){
+                    reverse(fracs.begin(), fracs.end());
+                }
+                for(const Fraction& fraction : fracs){
+                    cout<<fraction<<" ";
+                }
+                cout<<"\n";
+            }catch(const InvalidInput&){
+                cout<<"输入错误！\n";
+            }
         }
     }
 };
