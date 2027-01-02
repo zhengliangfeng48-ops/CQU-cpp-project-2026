@@ -129,7 +129,7 @@ public:
     void pause(){
         cout<<"输入回车键继续\n";
         string s;
-        cin>>s;
+        getline(cin, s);
     }
 
     void showMainMenu(){
